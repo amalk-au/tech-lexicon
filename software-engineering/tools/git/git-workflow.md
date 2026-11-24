@@ -2,571 +2,920 @@
 
 [Back to Git topic index](./README.md)
 
-## Overview
+## Table of Contents
 
-Git manages your local repository history. GitHub hosts the remote repository and provides collaboration features such as pull requests, reviews, and CI/CD.
+| #   | Section                                                                      | Description                                                   |
+| --- | ---------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| 1   | [Daily Feature Development Workflow](#1-daily-feature-development-workflow)  | Complete workflow from creating a branch to merging a PR.     |
+| 2   | [Git Fundamentals](#2-git-fundamentals)                                      | Working directory, staging area, commits, and Git concepts.   |
+| 3   | [Repository Setup](#3-repository-setup)                                      | Clone repositories, configure Git, remotes, and `.gitignore`. |
+| 4   | [Branch Management](#4-branch-management)                                    | Create, switch, rename, and delete branches.                  |
+| 5   | [Pull Requests (GitHub)](#5-pull-requests-github)                            | PR workflow, reviews, and merge strategies.                   |
+| 6   | [Syncing Changes](#6-syncing-changes)                                        | Fetch, pull, merge, and rebase.                               |
+| 7   | [Comparing Changes](#7-comparing-changes)                                    | Compare files, commits, and branches.                         |
+| 8   | [Undoing Changes](#8-undoing-changes)                                        | Restore, reset, and revert.                                   |
+| 9   | [Temporary Changes (Git Stash)](#9-temporary-changes-git-stash)              | Temporarily save and restore unfinished work.                 |
+| 10  | [Commit History](#10-commit-history)                                         | Inspect commits and visualise repository history.             |
+| 11  | [Remote Branch Management](#11-remote-branch-management)                     | Push, delete, and clean up remote branches.                   |
+| 12  | [File Permission Issues](#12-file-permission-issues)                         | Handle unwanted file permission changes.                      |
+| 13  | [GitHub Pages Deployment](#13-github-pages-deployment)                       | Deploy static frontend applications.                          |
+| 14  | [Releases and Tags](#14-releases-and-tags)                                   | Create and manage version tags.                               |
+| 15  | [Recommended Professional Practices](#15-recommended-professional-practices) | Branch naming, commits, and team conventions.                 |
+| 16  | [Quick Reference](#16-quick-reference)                                       | Frequently used Git commands in one place.                    |
 
-Typical workflow:
+---
 
-```text
-Create branch
-      ↓
-Make changes
-      ↓
-Commit changes
-      ↓
-Push branch
-      ↓
-Open Pull Request
-      ↓
-Review + CI checks
-      ↓
+# 1\. Daily Feature Development Workflow
+
+This is the recommended workflow for everyday development when working with Git and GitHub.
+
+## Workflow Overview
+
+```
+Update main
+    |
+    ↓
+Create feature branch
+    |
+    ↓
+Develop feature
+    |
+    ↓
+Review changes
+    |
+    ↓
+Stage and commit
+    |
+    ↓
+Push feature branch
+    |
+    ↓
+Create Pull Request
+    |
+    ↓
+Code Review + CI Checks
+    |
+    ↓
 Merge into main
-      ↓
-Delete branch
+    |
+    ↓
+Delete feature branch
 ```
 
----
+## Step 1: Update main
 
-# 1. Daily Git Workflow
+Start by switching to the main branch:
 
-## Check repository status
-
-```bash
-git status
+```
+git switch main
 ```
 
-Shows:
-- Modified files
-- Staged files
-- Current branch
-- Untracked files
+Download and integrate the latest changes:
 
----
-
-## Stage changes
-
-Stage a specific file:
-
-```bash
-git add file.js
+```
+git pull --ff-only origin main
 ```
 
-Stage all changes:
+This ensures your feature branch starts from the latest version of main.
 
-```bash
-git add -A
+## Step 2: Create a feature branch
+
+```
+git switch -c feature/user-auth
 ```
 
----
-
-## Commit changes
-
-```bash
-git commit -m "Add user authentication"
-```
-
-A commit creates a checkpoint in Git history.
-
-Good commits are:
-- Small
-- Focused
-- Descriptive
+Use a descriptive branch name that explains what you're working on.
 
 Examples:
 
-```text
-Add login form validation
-Fix navbar mobile layout
-Update database migration
+```
+feature/user-auth
+feature/payment-flow
+bugfix/login-error
+refactor/auth-service
 ```
 
----
+## Step 3: Develop your feature
 
-## Push changes
+Make your code changes.
 
-```bash
+Check the repository status:
+
+```
+git status
+```
+
+Review your modifications:
+
+```
+git diff
+```
+
+## Step 4: Stage changes
+
+Stage all changes:
+
+```
+git add -A
+```
+
+Or stage a specific file:
+
+```
+git add filename.js
+```
+
+## Step 5: Commit changes
+
+```
+git commit -m "Add user authentication"
+```
+
+A commit creates a checkpoint in your local Git history.
+
+Keep commits focused and descriptive.
+
+## Step 6: Push your feature branch
+
+For the first push:
+
+```
+git push -u origin feature/user-auth
+```
+
+The `-u` flag establishes an upstream tracking relationship.
+
+For subsequent pushes, simply use:
+
+```
 git push
 ```
 
-Uploads commits to the remote repository.
+## Step 7: Create a Pull Request
+
+Open GitHub and create a Pull Request:
+
+```
+feature/user-auth → main
+```
+
+A Pull Request allows your team to review your changes before merging them.
+
+## Step 8: Review and merge
+
+Before merging:
+
+- Ensure CI checks pass.
+
+- Address review comments.
+
+- Resolve requested changes.
+
+- Obtain the required approvals.
+
+Once approved, merge the Pull Request into main.
+
+## Step 9: Clean up
+
+After the Pull Request has been merged:
+
+```
+git switch main
+git pull --ff-only origin main
+```
+
+Delete your local feature branch:
+
+```
+git branch -d feature/user-auth
+```
+
+Delete the remote branch if GitHub hasn't already done so:
+
+```
+git push origin --delete feature/user-auth
+```
+
+**Important:** If your team uses Squash and Merge, Git may not recognise the local branch as merged. Verify that the PR was successfully merged and that you no longer need the branch before using `git branch -D`.
+
+[↑ Back to Table of Contents](#table-of-contents)
 
 ---
 
-# 2. Repository Setup
+# 2\. Git Fundamentals
 
-## Check remote repositories
+Git has three main areas:
 
-```bash
+| Area              | Description                                    |
+| ----------------- | ---------------------------------------------- |
+| Working Directory | Where you modify project files.                |
+| Staging Area      | Where you prepare changes for the next commit. |
+| Repository        | Where Git stores committed changes.            |
+
+## How Git Works
+
+```
+Working Directory
+       |
+       | git add
+       ↓
+  Staging Area
+       |
+       | git commit
+       ↓
+ Local Repository
+       |
+       | git push
+       ↓
+Remote Repository (GitHub)
+```
+
+## Important Concepts
+
+- **Repository:** A project managed by Git.
+
+- **Commit:** A snapshot of your project at a particular point in time.
+
+- **Branch:** An independent line of development.
+
+- **Remote:** A repository hosted somewhere else, such as GitHub.
+
+- **Origin:** The conventional name for the default remote.
+
+- **Pull Request:** A request to merge changes from one branch into another.
+
+- **Merge:** Combines changes from different branches.
+
+- **Rebase:** Replays commits onto another base commit.
+
+[↑ Back to Table of Contents](#table-of-contents)
+
+---
+
+# 3\. Repository Setup
+
+## Clone a Repository
+
+Using SSH:
+
+```
+git clone git@github.com:user/repository.git
+```
+
+Using HTTPS:
+
+```
+git clone https://github.com/user/repository.git
+```
+
+Cloning downloads the repository and its Git history to your local machine.
+
+## Check Remote Repositories
+
+```
 git remote -v
 ```
 
 Example:
 
-```text
-origin git@github.com:user/project.git
+```
+origin  git@github.com:user/project.git (fetch)
+origin  git@github.com:user/project.git (push)
 ```
 
----
+## Configure Git Identity
 
-## Clone repositories
+Set your global username:
 
-SSH:
-
-```bash
-git clone git@github.com:user/repository.git
+```
+git config --global user.name "Your Name"
 ```
 
-HTTPS:
+Set your global email:
 
-```bash
-git clone https://github.com/user/repository.git
+```
+git config --global user.email "you@example.com"
 ```
 
----
+Check your configuration:
 
-## Configure `.gitignore`
+```
+git config --list
+```
 
-`.gitignore` prevents files from being tracked.
+These settings determine the author information recorded in your commits.
 
-Example:
+## Configure .gitignore
 
-```gitignore
-# Environment variables
-.env
+A `.gitignore` file tells Git which untracked files and directories to ignore.
 
+Example for a Node.js project:
+
+```
 # Dependencies
 node_modules/
+
+# Environment variables
+.env
+.env.*
 
 # Logs
 *.log
 
 # Build output
 dist/
+.next/
+build/
+
+# Package manager files
+.pnpm-store/
+
+# Operating system files
+.DS_Store
+
+# Editor configuration
+.vscode/
 ```
+
+**Important:**`.gitignore` does not automatically stop tracking files that Git already tracks.
+
+[↑ Back to Table of Contents](#table-of-contents)
 
 ---
 
-# 3. Branch Workflow
+# 4\. Branch Management
 
-Branches isolate work so changes can be developed safely.
+Branches allow you to develop features, fix bugs, and experiment without directly modifying the main development branch.
 
-## Create a feature branch
-
-Modern syntax:
-
-```bash
-git switch -c feature/login
-```
-
-Equivalent older syntax:
-
-```bash
-git checkout -b feature/login
-```
-
----
-
-## List branches
+## List Branches
 
 Local branches:
 
-```bash
+```
 git branch
 ```
 
-All branches:
+All branches, including remote branches:
 
-```bash
+```
 git branch -a
 ```
 
----
+## Create a Branch
 
-## Switch branches
+Create and switch to a new branch:
 
-```bash
+```
+git switch -c feature/login
+```
+
+Older equivalent:
+
+```
+git checkout -b feature/login
+```
+
+Prefer `git switch` for branch operations.
+
+## Switch Branches
+
+```
 git switch main
 ```
 
-or:
+Switch to an existing feature branch:
 
-```bash
-git checkout main
 ```
+git switch feature/login
+```
+
+## Rename a Branch
+
+Rename the current branch:
+
+```
+git branch -m feature/new-name
+```
+
+## Delete a Local Branch
+
+Safely delete a merged branch:
+
+```
+git branch -d feature/login
+```
+
+Force-delete a branch:
+
+```
+git branch -D feature/login
+```
+
+Use `-D` carefully because it can delete a branch containing unmerged commits.
+
+[↑ Back to Table of Contents](#table-of-contents)
 
 ---
 
-## Push a new branch
+# 5\. Pull Requests (GitHub)
 
-```bash
-git push -u origin feature/login
+A Pull Request (PR) is a request to merge changes from one branch into another.
+
+## Typical Workflow
+
 ```
-
-`-u` sets the upstream branch so future:
-
-```bash
-git push
-git pull
-```
-
-work without specifying the remote branch.
-
----
-
-# 4. Professional Feature Branch Workflow
-
-Start from an updated main branch:
-
-```bash
-git switch main
-git pull origin main
-```
-
-Create a feature branch:
-
-```bash
-git switch -c feature/navbar
-```
-
-Work:
-
-```bash
-git add -A
-git commit -m "Add responsive navbar"
-```
-
-Push:
-
-```bash
-git push -u origin feature/navbar
-```
-
-Create a Pull Request on GitHub.
-
----
-
-# 5. Pull Requests
-
-Recommended GitHub workflow:
-
-```text
 feature branch
-       |
-       |
-       ↓
-Pull Request
-       |
-       ↓
-Code review
-       |
-       ↓
-CI checks
-       |
-       ↓
+      |
+      ↓
+Create Pull Request
+      |
+      ↓
+Code Review
+      |
+      ↓
+Address Feedback
+      |
+      ↓
+CI Checks
+      |
+      ↓
+Approve Pull Request
+      |
+      ↓
 Merge into main
 ```
 
-Common merge strategies:
+## Merge Strategies
 
-## Squash and merge
+GitHub supports several merge strategies.
 
-Combines all PR commits into one commit.
+### Squash and Merge
 
-Example:
+Combines all commits from the feature branch into a single commit on the target branch.
 
 Before:
 
-```text
-A---B---C---D---E---F
+```
+main:     A---B---C
+                   \
+feature:            D---E---F
 ```
 
 After:
 
-```text
-A---B---C---S
+```
+main:     A---B---C---S
 ```
 
 Best for:
-- Feature branches
-- Keeping main history clean
 
----
+- Short-lived feature branches.
 
-## Rebase and merge
+- Keeping main history clean.
 
-Keeps individual commits but creates a linear history.
+- Grouping related changes into one commit.
+
+### Rebase and Merge
+
+Replays individual feature commits onto the target branch.
 
 Before:
 
-```text
-A---B---C
-     \
-      D---E
+```
+main:     A---B---C
+                   \
+feature:            D---E
 ```
 
 After:
 
-```text
-A---B---C---D'---E'
 ```
-
-Best when commits are meaningful.
-
----
-
-## Merge commit
-
-Preserves branch history.
-
-```text
-A---B---C------M
-        \     /
-         D---E
+main:     A---B---C---D'---E'
 ```
 
 Best for:
-- Long-running branches
-- Release branches
+
+- Preserving individual commits.
+
+- Maintaining linear history.
+
+- Teams that prefer detailed commit histories.
+
+### Create a Merge Commit
+
+Combines branches while preserving their separate histories.
+
+Before:
+
+```
+main:     A---B---C
+                   \
+feature:            D---E
+```
+
+After:
+
+```
+main:     A---B---C------M
+                   \    /
+                    D--E
+```
+
+Best for:
+
+- Preserving feature branch history.
+
+- Long-running branches.
+
+- Release branches.
+
+[↑ Back to Table of Contents](#table-of-contents)
 
 ---
 
-# 6. Syncing Changes
+# 6\. Syncing Changes
+
+Git provides different commands for retrieving changes from remote repositories.
+
+Understanding the difference between `fetch` and `pull` is important.
 
 ## Fetch
 
-```bash
-git fetch
+```
+git fetch origin
 ```
 
-Downloads remote changes without applying them.
+Downloads new commits and remote branch information without modifying your current working branch.
 
-Useful when you want to inspect changes first.
-
----
+Useful when you want to inspect remote changes before integrating them.
 
 ## Pull
 
-```bash
+```
 git pull
 ```
 
-Equivalent to:
+Downloads remote changes and integrates them into your current branch.
 
-```bash
+By default, this generally performs:
+
+```
 git fetch
 git merge
 ```
 
-Downloads and merges remote changes.
+You can also configure pull to use rebase instead of merge.
 
----
+## Update Your Feature Branch
 
-## Update your feature branch
+Sometimes other developers merge changes into main while you're working on a feature.
 
-Before starting work:
+First, fetch the latest remote changes:
 
-```bash
-git switch main
-git pull
+```
+git fetch origin
+```
 
+Switch to your feature branch:
+
+```
 git switch feature/login
-git merge main
 ```
 
-or:
+Rebase your feature branch onto the latest main:
 
-```bash
-git rebase main
+```
+git rebase origin/main
 ```
 
-Rebase keeps a cleaner history.
+This updates your feature branch using the latest main commits while keeping your feature commits on top.
+
+Alternatively, merge main into your feature branch:
+
+```
+git merge origin/main
+```
+
+## Merge vs Rebase
+
+| Merge                                    | Rebase                                         |
+| ---------------------------------------- | ---------------------------------------------- |
+| Combines branch histories.               | Replays commits on top of another branch.      |
+| Can create a merge commit.               | Creates new commit hashes.                     |
+| Preserves the original branch structure. | Produces a more linear history.                |
+| Useful for shared branches.              | Useful for updating personal feature branches. |
+
+**Important:** Avoid rebasing commits that other developers are already working on unless your team explicitly agrees to it.
+
+[↑ Back to Table of Contents](#table-of-contents)
 
 ---
 
-# 7. Comparing Changes
+# 7\. Comparing Changes
 
-## Unstaged changes
+Git provides several commands for inspecting modifications.
 
-```bash
+## Unstaged Changes
+
+```
 git diff
 ```
 
----
+Shows changes that haven't been staged.
 
-## Specific file
+## Specific File
 
-```bash
+```
 git diff index.html
 ```
 
----
+## Word-Level Comparison
 
-## Word-level comparison
-
-```bash
+```
 git diff --color-words index.html
 ```
 
----
+## Staged Changes
 
-## Staged changes
-
-```bash
+```
 git diff --staged
 ```
 
----
+Shows changes that will be included in the next commit.
 
-## Compare branches
+## Compare Two Branches
 
-```bash
+```
 git diff main feature/login
 ```
 
+Compares the two branch tips.
+
+To see the changes introduced by a feature branch since it diverged from main:
+
+```
+git diff main...feature/login
+```
+
+The three-dot syntax is particularly useful when reviewing the changes a feature branch would introduce in a Pull Request.
+
+[↑ Back to Table of Contents](#table-of-contents)
+
 ---
 
-# 8. Undo Changes
+# 8\. Undoing Changes
 
-## Revert a commit (recommended)
+Git provides several ways to undo mistakes.
 
-```bash
+The correct command depends on whether changes are unstaged, staged, committed, or already pushed.
+
+## Discard Unstaged Changes
+
+```
+git restore filename.js
+```
+
+Discards local modifications to a file.
+
+**Warning:** This permanently removes the unstaged changes.
+
+## Unstage a File
+
+```
+git restore --staged filename.js
+```
+
+Removes a file from the staging area without deleting its modifications.
+
+## Undo the Latest Commit but Keep Changes
+
+Keep changes staged:
+
+```
+git reset --soft HEAD~1
+```
+
+Keep changes but unstage them:
+
+```
+git reset HEAD~1
+```
+
+## Revert a Commit
+
+```
 git revert <commit-hash>
 ```
 
-Creates a new commit that reverses another commit.
+Creates a new commit that reverses the changes introduced by an existing commit.
 
-Use when:
-- Commit is already pushed
-- Working on shared branches
+Recommended when:
 
----
+- The commit has already been pushed.
 
-## Discard local file changes
+- Other developers may have pulled the commit.
 
-```bash
-git restore filename
+- You're working on a shared branch.
+
+## Reset to a Previous Commit
+
+```
+git reset --hard <commit-hash>
 ```
 
+Moves the current branch back to a previous commit and discards tracked working-tree changes.
+
+**Warning:** This can permanently destroy local work. Avoid using it on shared branches.
+
+## Which Command Should I Use?
+
+| Situation                               | Command                         |
+| --------------------------------------- | ------------------------------- |
+| Discard unstaged changes                | `git restore filename`          |
+| Unstage a file                          | `git restore --staged filename` |
+| Undo last commit, keep staged changes   | `git reset --soft HEAD~1`       |
+| Undo last commit, keep unstaged changes | `git reset HEAD~1`              |
+| Safely reverse a pushed commit          | `git revert <hash>`             |
+| Completely reset local changes          | `git reset --hard <hash>`       |
+
+[↑ Back to Table of Contents](#table-of-contents)
+
 ---
 
-## Unstage a file
+# 9\. Temporary Changes (Git Stash)
 
-```bash
-git restore --staged filename
+Stash temporarily saves uncommitted changes so you can switch branches without committing unfinished work.
+
+## Save Changes
+
 ```
-
----
-
-# 9. Temporary Changes (Stash)
-
-Save unfinished work:
-
-```bash
 git stash
 ```
 
-Restore later:
+Include untracked files:
 
-```bash
+```
+git stash -u
+```
+
+## List Stashes
+
+```
+git stash list
+```
+
+## Restore Latest Stash
+
+```
+git stash apply
+```
+
+Restores changes but keeps the stash entry.
+
+## Restore and Remove Latest Stash
+
+```
 git stash pop
 ```
 
-Useful when you need to quickly switch branches.
+Restores changes and removes the stash entry if the application succeeds.
+
+## Delete a Stash
+
+```
+git stash drop
+```
+
+Useful when you need to quickly switch branches or temporarily put unfinished work aside.
+
+[↑ Back to Table of Contents](#table-of-contents)
 
 ---
 
-# 10. Commit History
+# 10\. Commit History
 
-Compact history:
+Git provides commands to inspect your repository's history.
 
-```bash
+## Compact History
+
+```
 git log --oneline
 ```
 
-Detailed history:
+## Detailed History
 
-```bash
+```
 git log
 ```
 
-Visual branch history:
+## Visual Branch History
 
-```bash
+```
 git log --oneline --graph --all
 ```
 
+## Show a Specific Commit
+
+```
+git show <commit-hash>
+```
+
+Displays the commit information and its changes.
+
+[↑ Back to Table of Contents](#table-of-contents)
+
 ---
 
-# 11. Branch Cleanup
+# 11\. Remote Branch Management
 
-Delete local branch:
+Remote branches represent branches stored on remote repositories such as GitHub.
 
-```bash
-git branch -d feature/login
+## Push a New Branch
+
+```
+git push -u origin feature/login
 ```
 
-If using **Squash and Merge**, Git may not detect it as merged:
+The `-u` flag establishes an upstream tracking relationship.
 
-```bash
-git branch -D feature/login
+After setting the upstream:
+
+```
+git push
+git pull
 ```
 
-Delete remote branch:
+Git knows which remote branch to use.
 
-```bash
+## Delete a Remote Branch
+
+```
 git push origin --delete feature/login
 ```
 
-Remove stale remote references:
+## Remove Stale Remote References
 
-```bash
+```
 git fetch --prune
 ```
 
+Removes local references to remote branches that no longer exist on the remote repository.
+
+[↑ Back to Table of Contents](#table-of-contents)
+
 ---
 
-# 12. File Permission Issues
+# 12\. File Permission Issues
 
-If Linux/Windows causes permission-only changes:
+Sometimes Git detects file permission changes that you didn't intentionally make.
 
-Current repository:
+On Linux, Git tracks executable permissions.
 
-```bash
+If you want Git to ignore file permission changes:
+
+For the current repository:
+
+```
 git config core.filemode false
 ```
 
-Global:
+Globally:
 
-```bash
+```
 git config --global core.filemode false
 ```
 
+Use this only when permission changes are creating unwanted modifications.
+
+[↑ Back to Table of Contents](#table-of-contents)
+
 ---
 
-# 13. GitHub Pages Deployment
+# 13\. GitHub Pages Deployment
 
-For frontend builds using `dist`:
+GitHub Pages can host static frontend applications.
 
-Remove `dist` from `.gitignore`.
+For frontend projects that generate a `dist` directory:
 
-Build:
+Build the project:
 
-```bash
+```
 npm run build
 ```
 
-Deploy:
+One deployment approach is to publish the build directory using a `gh-pages` branch.
 
-```bash
+If using Git subtree deployment, the build output must be committed to Git:
+
+```
 git add dist
 git commit -m "Deploy website"
 git subtree push --prefix dist origin gh-pages
 ```
 
-Package script:
+You can create a package script:
 
-```json
+```
 {
   "scripts": {
     "deploy": "git subtree push --prefix dist origin gh-pages"
@@ -574,110 +923,243 @@ Package script:
 }
 ```
 
-Run:
+Deploy using:
 
-```bash
+```
 npm run deploy
 ```
 
+**Note:** This is one deployment approach. For modern frontend applications, GitHub Actions is generally preferable because it can build and deploy the application automatically without committing build output to your main branch.
+
+[↑ Back to Table of Contents](#table-of-contents)
+
 ---
 
-# 14. Releases and Tags
+# 14\. Releases and Tags
 
-Create a version tag:
+Tags mark specific commits, commonly used for releases and production versions.
 
-```bash
+## Create a Tag
+
+```
 git tag v1.0.0
 ```
 
-Push tags:
+## Create an Annotated Tag
 
-```bash
+```
+git tag -a v1.0.0 -m "Release version 1.0.0"
+```
+
+Annotated tags are recommended for releases because they include metadata and a message.
+
+## List Tags
+
+```
+git tag
+```
+
+## Push a Specific Tag
+
+```
+git push origin v1.0.0
+```
+
+## Push All Tags
+
+```
 git push origin --tags
 ```
 
 Useful for:
-- Releases
-- Production versions
-- Deployment tracking
+
+- Version releases.
+
+- Production deployments.
+
+- Tracking released versions.
+
+- Rollback references.
+
+[↑ Back to Table of Contents](#table-of-contents)
 
 ---
 
-# 15. Recommended Professional Practices
+# 15\. Recommended Professional Practices
 
-## Branch naming
+## Branch Naming Conventions
 
-Examples:
+Use descriptive names that communicate the purpose of the branch.
 
-```text
-feature/user-auth
-feature/payment-flow
-bugfix/login-error
-hotfix/security-patch
-```
+| Prefix      | Purpose                 | Example                 |
+| ----------- | ----------------------- | ----------------------- |
+| `feature/`  | New functionality       | `feature/user-auth`     |
+| `bugfix/`   | Bug fixes               | `bugfix/login-error`    |
+| `hotfix/`   | Urgent production fixes | `hotfix/security-patch` |
+| `refactor/` | Code restructuring      | `refactor/auth-service` |
+| `docs/`     | Documentation changes   | `docs/api-guide`        |
 
----
-
-## Commit messages
+## Commit Message Conventions
 
 Prefer:
 
-```text
+```
 Add password reset flow
 Fix mobile navigation issue
 Update API validation
+Refactor authentication service
 ```
 
 Avoid:
 
-```text
+```
 changes
 fix
 update stuff
 ```
 
----
+For larger teams, consider adopting Conventional Commits:
 
-## Team practices
-
-- Never commit directly to `main`.
-- Use pull requests.
-- Require code reviews.
-- Run tests before merging.
-- Keep commits focused.
-- Keep branches short-lived.
-- Pull latest changes before starting work.
-- Use `.gitignore` correctly.
-- Protect production branches.
-
----
-
-# 16. Quick Reference
-
-```bash
-git status                    # Repository status
-git add -A                    # Stage changes
-git commit -m "message"       # Commit changes
-git push                      # Push commits
-
-git fetch                     # Download remote changes
-git pull                      # Fetch + merge
-
-git branch                    # List branches
-git switch main               # Switch branch
-git switch -c feature/name    # Create branch
-
-git merge branch-name         # Merge branch
-git rebase main               # Rebase branch
-
-git diff                      # Show changes
-git log --oneline             # View history
-
-git stash                     # Temporarily save work
-git stash pop                 # Restore work
-
-git revert <hash>             # Safely undo commit
-
-git branch -D branch-name     # Delete local branch
-git push origin --delete name # Delete remote branch
 ```
+feat: add user authentication
+fix: resolve login validation error
+refactor: simplify auth middleware
+docs: update installation guide
+test: add user service tests
+```
+
+## Team Collaboration Practices
+
+- Avoid committing directly to `main`.
+
+- Use feature branches for development.
+
+- Create Pull Requests for code changes.
+
+- Require code reviews before merging.
+
+- Run automated tests before merging.
+
+- Keep branches short-lived.
+
+- Keep commits focused and meaningful.
+
+- Pull the latest changes before starting new work.
+
+- Protect important branches.
+
+- Never commit secrets, passwords, or API keys.
+
+- Use `.gitignore` appropriately.
+
+[↑ Back to Table of Contents](#table-of-contents)
+
+---
+
+# 16\. Quick Reference
+
+## Daily Workflow
+
+```
+# Update main
+git switch main
+git pull --ff-only origin main
+
+# Create feature branch
+git switch -c feature/name
+
+# Check changes
+git status
+git diff
+
+# Stage and commit
+git add -A
+git commit -m "message"
+
+# Push
+git push -u origin feature/name
+```
+
+## Branch Management
+
+```
+git branch
+git branch -a
+
+git switch main
+git switch -c feature/name
+
+git branch -d feature/name
+```
+
+## Remote Synchronization
+
+```
+git fetch origin
+git pull --ff-only
+git push
+
+git push -u origin feature/name
+git fetch --prune
+```
+
+## Branch Integration
+
+```
+git merge branch-name
+git rebase origin/main
+```
+
+## Comparing Changes
+
+```
+git diff
+git diff --staged
+git diff main...feature/name
+```
+
+## Undoing Changes
+
+```
+git restore filename
+git restore --staged filename
+
+git reset --soft HEAD~1
+git revert <commit-hash>
+```
+
+## Temporary Changes
+
+```
+git stash
+git stash list
+git stash pop
+```
+
+## Commit History
+
+```
+git log --oneline
+git log --oneline --graph --all
+git show <commit-hash>
+```
+
+## Remote Branch Cleanup
+
+```
+git branch -d feature/name
+git push origin --delete feature/name
+```
+
+## Repository Configuration
+
+```
+git remote -v
+git config --list
+```
+
+[↑ Back to Table of Contents](#table-of-contents)
+
+---
+
+**Remember:**`main` contains integrated project code, feature branches contain individual changes, commits save your work locally, pushes upload commits to GitHub, and Pull Requests allow your team to review and merge changes.

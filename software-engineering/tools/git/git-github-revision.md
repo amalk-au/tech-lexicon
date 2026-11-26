@@ -57,18 +57,18 @@ All identities and repository owners below are fictional or placeholders. Replac
 
 **Git** records your project's history on your computer. **GitHub** hosts Git repositories and adds pull requests, reviews, issues, and automation. A local commit works without GitHub or an internet connection.
 
-| Term | Meaning |
-| --- | --- |
-| Repository | Project files plus Git's history, stored in `.git/`. |
-| Working tree | The files you are currently editing. |
-| Staging area / index | The selected versions of files for your next commit. |
-| Commit | A recorded snapshot with an ID, parent commit(s), and metadata. |
-| Branch | A movable reference to a commit; it advances when you commit on it. |
-| `HEAD` | Usually points to your current branch; can also point directly to a commit. |
-| Remote | A named connection to another repository, commonly `origin`. |
-| `origin/main` | Your local record of the remote's `main`, refreshed by fetching. |
-| Upstream branch | The remote branch your local branch tracks for pull/push. |
-| Pull request (PR) | A GitHub proposal to merge changes from one branch into another. |
+| Term                 | Meaning                                                                     |
+| -------------------- | --------------------------------------------------------------------------- |
+| Repository           | Project files plus Git's history, stored in `.git/`.                        |
+| Working tree         | The files you are currently editing.                                        |
+| Staging area / index | The selected versions of files for your next commit.                        |
+| Commit               | A recorded snapshot with an ID, parent commit(s), and metadata.             |
+| Branch               | A movable reference to a commit; it advances when you commit on it.         |
+| `HEAD`               | Usually points to your current branch; can also point directly to a commit. |
+| Remote               | A named connection to another repository, commonly `origin`.                |
+| `origin/main`        | Your local record of the remote's `main`, refreshed by fetching.            |
+| Upstream branch      | The remote branch your local branch tracks for pull/push.                   |
+| Pull request (PR)    | A GitHub proposal to merge changes from one branch into another.            |
 
 The daily loop: **edit → inspect → stage → commit → push**. `git add` stages the file's content at that moment; later edits need staging again. A commit does not automatically upload anything.
 
@@ -224,15 +224,15 @@ Use Node.js 24.x and the pnpm version recorded in package.json.
 EOF
 ```
 
-| File | Purpose |
-| --- | --- |
-| `index.html` | Page structure and the JavaScript entry point. |
-| `src/main.js` | Displays a message and increments the counter. |
-| `src/message.js` | A single line we will edit to create a Git conflict. |
-| `src/style.css` | Appearance; changing the button color makes branches visible. |
-| `package.json` | Scripts, dependency declarations, and pnpm version. |
-| `pnpm-lock.yaml` | Resolved dependency versions; commit this file. |
-| `.gitignore` | Keeps generated files and local environment files out of new commits. |
+| File             | Purpose                                                               |
+| ---------------- | --------------------------------------------------------------------- |
+| `index.html`     | Page structure and the JavaScript entry point.                        |
+| `src/main.js`    | Displays a message and increments the counter.                        |
+| `src/message.js` | A single line we will edit to create a Git conflict.                  |
+| `src/style.css`  | Appearance; changing the button color makes branches visible.         |
+| `package.json`   | Scripts, dependency declarations, and pnpm version.                   |
+| `pnpm-lock.yaml` | Resolved dependency versions; commit this file.                       |
+| `.gitignore`     | Keeps generated files and local environment files out of new commits. |
 
 `cat > file <<'EOF'` writes the enclosed text to a file. `>` replaces its content; `>>` appends. Quoting `'EOF'` prevents Bash from expanding the JavaScript inside the block.
 
@@ -465,15 +465,15 @@ git status
 
 **Expected:** `revert-demo.txt` disappears, and both the original commit and the reversal appear in history.
 
-| Need | Choose | What changes |
-| --- | --- | --- |
-| Remove a file from staging | `git restore --staged FILE` | Index; your edits remain. |
-| Discard an unstaged file edit | `git restore FILE` | Working file, restored from the index. |
-| Correct your latest unpushed commit | `git commit --amend` | Replaces the latest commit. |
-| Undo a published commit | `git revert COMMIT` | Adds a reversal commit. |
-| Remove a local commit, keep edits staged | `git reset --soft HEAD~1` | Moves the branch back; index and files remain. |
-| Remove a local commit, keep edits unstaged | `git reset --mixed HEAD~1` | Moves the branch back and resets the index. |
-| Move back and discard tracked changes | `git reset --hard COMMIT` | Resets branch, index, and tracked files. Destructive; can also remove obstructing untracked paths. |
+| Need                                       | Choose                      | What changes                                                                                       |
+| ------------------------------------------ | --------------------------- | -------------------------------------------------------------------------------------------------- |
+| Remove a file from staging                 | `git restore --staged FILE` | Index; your edits remain.                                                                          |
+| Discard an unstaged file edit              | `git restore FILE`          | Working file, restored from the index.                                                             |
+| Correct your latest unpushed commit        | `git commit --amend`        | Replaces the latest commit.                                                                        |
+| Undo a published commit                    | `git revert COMMIT`         | Adds a reversal commit.                                                                            |
+| Remove a local commit, keep edits staged   | `git reset --soft HEAD~1`   | Moves the branch back; index and files remain.                                                     |
+| Remove a local commit, keep edits unstaged | `git reset --mixed HEAD~1`  | Moves the branch back and resets the index.                                                        |
+| Move back and discard tracked changes      | `git reset --hard COMMIT`   | Resets branch, index, and tracked files. Destructive; can also remove obstructing untracked paths. |
 
 The reset exercise is in the separate advanced copy below. `reset` does not upload changes or automatically undo a remote branch.
 
@@ -565,15 +565,15 @@ Squash merging adds one combined commit to `main`. `--delete-branch` removes the
 
 **Expected:** the PR is merged, and local `main` contains the updated label. Repository rules may require checks or another person's review before a merge is allowed.
 
-| GitHub feature | Use it for |
-| --- | --- |
-| Issues | Bugs, ideas, and work to track before implementation. |
-| Pull requests | Proposing changes, discussing diffs, and recording reviews. |
-| Rulesets / branch protection | Requiring PRs, passing checks, or approvals for important branches. |
-| Actions | Running build/test workflows on events. |
-| Releases | Publishing a version description and assets associated with a tag. |
-| README | Explaining the project and how to run it. |
-| License | Stating reuse permissions; public visibility alone is not a reuse license. |
+| GitHub feature               | Use it for                                                                 |
+| ---------------------------- | -------------------------------------------------------------------------- |
+| Issues                       | Bugs, ideas, and work to track before implementation.                      |
+| Pull requests                | Proposing changes, discussing diffs, and recording reviews.                |
+| Rulesets / branch protection | Requiring PRs, passing checks, or approvals for important branches.        |
+| Actions                      | Running build/test workflows on events.                                    |
+| Releases                     | Publishing a version description and assets associated with a tag.         |
+| README                       | Explaining the project and how to run it.                                  |
+| License                      | Stating reuse permissions; public visibility alone is not a reuse license. |
 
 Optional: create an issue in GitHub and reference its actual number in a PR description with `Closes #ISSUE_NUMBER`. Merging a qualifying PR into the default branch closes that linked issue. Replace the placeholder with a real issue number.
 
@@ -619,11 +619,11 @@ A clone has its own local configuration. If you commit in another clone, set its
 
 ### Forking: a separate collaboration pattern
 
-| Operation | Result |
-| --- | --- |
-| Clone | A repository copy on your computer. |
-| Fork | A repository copy under your GitHub account. |
-| Branch | A named line of work inside a repository. |
+| Operation | Result                                       |
+| --------- | -------------------------------------------- |
+| Clone     | A repository copy on your computer.          |
+| Fork      | A repository copy under your GitHub account. |
+| Branch    | A named line of work inside a repository.    |
 
 Fork when contributing to a project where you cannot push a branch directly. Click **Fork** on GitHub, clone your fork, then add the original project as `upstream`.
 
@@ -698,16 +698,16 @@ gh pr create --base main --head ci/build \
 gh pr view --web
 ```
 
-| Workflow part | What it does |
-| --- | --- |
-| `on` | Runs for pushes to `main` and PRs targeting `main`. |
-| `permissions` | Gives this workflow read access to repository contents. |
-| `runs-on` | Selects an Ubuntu runner. |
-| `checkout` | Places repository files on the runner. |
-| `setup-node` | Installs Node 24. |
-| `pnpm/action-setup` | Reads the pinned pnpm version from `package.json`. |
-| Frozen installation | Uses the lockfile and rejects dependency mismatches. |
-| Build | Checks that Vite can create the production bundle. |
+| Workflow part       | What it does                                            |
+| ------------------- | ------------------------------------------------------- |
+| `on`                | Runs for pushes to `main` and PRs targeting `main`.     |
+| `permissions`       | Gives this workflow read access to repository contents. |
+| `runs-on`           | Selects an Ubuntu runner.                               |
+| `checkout`          | Places repository files on the runner.                  |
+| `setup-node`        | Installs Node 24.                                       |
+| `pnpm/action-setup` | Reads the pinned pnpm version from `package.json`.      |
+| Frozen installation | Uses the lockfile and rejects dependency mismatches.    |
+| Build               | Checks that Vite can create the production bundle.      |
 
 Wait for the check to pass in the PR. You can also watch it from your terminal:
 
@@ -763,11 +763,11 @@ git branch -d feature/rebase-demo
 
 Rebase replays your feature changes on top of the newer `main`, creating new commit IDs. The two files are different, so this example should not conflict. After rebasing, `main` can fast-forward to the feature branch.
 
-| Merge | Rebase |
-| --- | --- |
-| Joins histories; may create a two-parent commit. | Replays commits onto a new base. |
-| Keeps existing commit IDs. | Rewrites replayed commit IDs. |
-| Useful for integrating shared branches. | Useful for updating your own unpushed feature work. |
+| Merge                                            | Rebase                                              |
+| ------------------------------------------------ | --------------------------------------------------- |
+| Joins histories; may create a two-parent commit. | Replays commits onto a new base.                    |
+| Keeps existing commit IDs.                       | Rewrites replayed commit IDs.                       |
+| Useful for integrating shared branches.          | Useful for updating your own unpushed feature work. |
 
 **If another rebase conflicts:** edit the conflicted files, stage them, then run `git rebase --continue`. Git may open your editor. `git rebase --abort` cancels the operation. Do not create a separate normal merge commit during a rebase.
 
@@ -854,60 +854,60 @@ An annotated tag gives a version a name and message. Tags do not move with new c
 
 These are lookup examples, not a sequence. Replace `FILE`, `BRANCH`, and `COMMIT` with real values.
 
-| Command | Purpose |
-| --- | --- |
-| `git status` | Check staged, unstaged, and untracked changes. |
-| `git diff` | View tracked, unstaged changes. |
-| `git diff --cached` | View the changes selected for the next commit. |
-| `git add FILE` | Stage one file's current content. |
-| `git add -p` | Interactively stage selected change hunks. |
-| `git commit -m "Message"` | Record the staged changes. |
-| `git commit -am "Message"` | Stage modified/deleted tracked files and commit; excludes new files. |
-| `git log --oneline --graph --decorate --all` | Inspect branch history. |
-| `git show COMMIT` | Inspect a commit and its patch. |
-| `git switch -c BRANCH` | Create and enter a branch. |
-| `git switch BRANCH` | Change branches. |
-| `git branch -vv` | Show local branches and their tracking information. |
-| `git branch -d BRANCH` | Delete a local branch after Git's merged-history check. |
-| `git merge BRANCH` | Integrate the named branch into your current branch. |
-| `git merge --no-ff BRANCH` | Create a merge commit even when fast-forward is possible. |
-| `git merge --abort` | Cancel an unresolved merge. |
-| `git fetch origin` | Download remote updates without integrating them. |
-| `git pull --ff-only` | Fetch and update only if a fast-forward is possible. |
-| `git push -u origin BRANCH` | Publish a branch and set its upstream. |
-| `git push` | Push using your configured upstream/default behavior. |
-| `git push origin --delete BRANCH` | Delete a remote branch; check that it is no longer needed. |
-| `git remote -v` | Show configured remote URLs. |
-| `git stash push -u -m "Note"` | Save unfinished changes, including untracked files. |
-| `git stash apply` | Restore the latest stash while retaining it. |
-| `git restore --staged FILE` | Unstage a file without discarding its working edits. |
-| `git restore FILE` | Discard unstaged changes in that file. |
-| `git revert COMMIT` | Create a commit reversing another commit's changes. |
-| `git rebase main` | Replay current branch commits on top of `main`. |
-| `git cherry-pick COMMIT` | Apply one commit's change to the current branch. |
-| `git reflog` | Find recent local reference movements for recovery. |
-| `git blame FILE` | Show the last commit associated with each line. |
-| `git diff main...BRANCH` | Compare branch changes since the common ancestor. |
-| `git log main..BRANCH` | List commits reachable from the branch but not from `main`. |
-| `git check-ignore -v FILE` | Explain which ignore rule matches a file. |
+| Command                                      | Purpose                                                              |
+| -------------------------------------------- | -------------------------------------------------------------------- |
+| `git status`                                 | Check staged, unstaged, and untracked changes.                       |
+| `git diff`                                   | View tracked, unstaged changes.                                      |
+| `git diff --cached`                          | View the changes selected for the next commit.                       |
+| `git add FILE`                               | Stage one file's current content.                                    |
+| `git add -p`                                 | Interactively stage selected change hunks.                           |
+| `git commit -m "Message"`                    | Record the staged changes.                                           |
+| `git commit -am "Message"`                   | Stage modified/deleted tracked files and commit; excludes new files. |
+| `git log --oneline --graph --decorate --all` | Inspect branch history.                                              |
+| `git show COMMIT`                            | Inspect a commit and its patch.                                      |
+| `git switch -c BRANCH`                       | Create and enter a branch.                                           |
+| `git switch BRANCH`                          | Change branches.                                                     |
+| `git branch -vv`                             | Show local branches and their tracking information.                  |
+| `git branch -d BRANCH`                       | Delete a local branch after Git's merged-history check.              |
+| `git merge BRANCH`                           | Integrate the named branch into your current branch.                 |
+| `git merge --no-ff BRANCH`                   | Create a merge commit even when fast-forward is possible.            |
+| `git merge --abort`                          | Cancel an unresolved merge.                                          |
+| `git fetch origin`                           | Download remote updates without integrating them.                    |
+| `git pull --ff-only`                         | Fetch and update only if a fast-forward is possible.                 |
+| `git push -u origin BRANCH`                  | Publish a branch and set its upstream.                               |
+| `git push`                                   | Push using your configured upstream/default behavior.                |
+| `git push origin --delete BRANCH`            | Delete a remote branch; check that it is no longer needed.           |
+| `git remote -v`                              | Show configured remote URLs.                                         |
+| `git stash push -u -m "Note"`                | Save unfinished changes, including untracked files.                  |
+| `git stash apply`                            | Restore the latest stash while retaining it.                         |
+| `git restore --staged FILE`                  | Unstage a file without discarding its working edits.                 |
+| `git restore FILE`                           | Discard unstaged changes in that file.                               |
+| `git revert COMMIT`                          | Create a commit reversing another commit's changes.                  |
+| `git rebase main`                            | Replay current branch commits on top of `main`.                      |
+| `git cherry-pick COMMIT`                     | Apply one commit's change to the current branch.                     |
+| `git reflog`                                 | Find recent local reference movements for recovery.                  |
+| `git blame FILE`                             | Show the last commit associated with each line.                      |
+| `git diff main...BRANCH`                     | Compare branch changes since the common ancestor.                    |
+| `git log main..BRANCH`                       | List commits reachable from the branch but not from `main`.          |
+| `git check-ignore -v FILE`                   | Explain which ignore rule matches a file.                            |
 
 Useful GitHub CLI lookups: `gh issue list`, `gh pr list`, `gh pr view --web`, `gh pr checks`, and `gh run list`.
 
 ## Troubleshooting and revision challenges
 
-| Problem | What to do |
-| --- | --- |
-| `not a git repository` | Enter the project root; check `pwd` and `git status`. |
-| `Author identity unknown` | Set repository-local `user.name` and `user.email`. |
-| Nothing to commit | Check you saved the file, staged it, and are on the intended branch. |
-| `remote origin already exists` | Inspect `git remote -v`; if incorrect, use `git remote set-url origin REPOSITORY_URL`. |
-| Authentication failed | Check `gh auth status`, the selected account, remote URL, and repository permissions. |
-| Push rejected / non-fast-forward | Fetch and inspect remote changes; integrate them before pushing. Do not immediately force-push. |
-| `pull --ff-only` refuses | Histories diverged. On your own unpushed work, `git pull --rebase` may be appropriate; otherwise follow the project's merge policy. |
-| Cannot switch because local edits would be overwritten | Commit or stash them first. |
-| File stays tracked after adding `.gitignore` | Ignore rules do not untrack existing files. `git rm --cached FILE` untracks it while keeping the local file; commit the change. |
-| Frozen install fails in CI | Run `pnpm install` locally with the intended pnpm version, review, then commit the updated manifest and lockfile together. |
-| Vite reports an unsupported Node version | Switch to Node 24.x, reinstall dependencies if needed, and retry. |
+| Problem                                                | What to do                                                                                                                          |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `not a git repository`                                 | Enter the project root; check `pwd` and `git status`.                                                                               |
+| `Author identity unknown`                              | Set repository-local `user.name` and `user.email`.                                                                                  |
+| Nothing to commit                                      | Check you saved the file, staged it, and are on the intended branch.                                                                |
+| `remote origin already exists`                         | Inspect `git remote -v`; if incorrect, use `git remote set-url origin REPOSITORY_URL`.                                              |
+| Authentication failed                                  | Check `gh auth status`, the selected account, remote URL, and repository permissions.                                               |
+| Push rejected / non-fast-forward                       | Fetch and inspect remote changes; integrate them before pushing. Do not immediately force-push.                                     |
+| `pull --ff-only` refuses                               | Histories diverged. On your own unpushed work, `git pull --rebase` may be appropriate; otherwise follow the project's merge policy. |
+| Cannot switch because local edits would be overwritten | Commit or stash them first.                                                                                                         |
+| File stays tracked after adding `.gitignore`           | Ignore rules do not untrack existing files. `git rm --cached FILE` untracks it while keeping the local file; commit the change.     |
+| Frozen install fails in CI                             | Run `pnpm install` locally with the intended pnpm version, review, then commit the updated manifest and lockfile together.          |
+| Vite reports an unsupported Node version               | Switch to Node 24.x, reinstall dependencies if needed, and retry.                                                                   |
 
 `.gitignore` does not remove secrets from earlier commits. If a real credential was published, revoke or rotate it immediately; deleting the file in a later commit leaves earlier history intact.
 

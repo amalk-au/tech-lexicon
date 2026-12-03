@@ -12,3 +12,5 @@
 - [systemd](./ubuntu-systemd.md)
 - [Ubuntu New Install Configuration](./ubuntu-new-install.md)
   - [Dot Files](../dot-files/README.md)
+  - [Terminal customisation](./terminal-customisation.md)
+ 
